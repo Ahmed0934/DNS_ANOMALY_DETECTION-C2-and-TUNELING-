@@ -1,0 +1,86 @@
+cat > ~/dns_gui/templates/index.html << 'HTMLEOF'
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>DNS Anomaly Detection — Pipeline Dashboard</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+  <h1>DNS Anomaly Detection — Pipeline Dashboard</h1>
+  <p class="subtitle">Sensor-side control panel for capture, feature extraction &amp; validation (Phases 1–4)</p>
+</header>
+
+<main class="grid">
+
+  <!-- 1. Capture Control Panel -->
+  <section class="card" id="panel-capture">
+    <h2>Capture Control</h2>
+    <div class="row">
+      <label for="interface">Interface</label>
+      <input type="text" id="interface" value="eth0">
+      <span class="status-badge" id="capture-status-badge">Idle</span>
+    </div>
+    <div class="row">
+      <button id="btn-start-capture">Start Capture</button>
+      <button id="btn-stop-capture" class="danger">Stop Capture</button>
+    </div>
+    <div id="capture-error" class="error-msg"></div>
+    <h3>Live output</h3>
+    <pre id="capture-output" class="console"></pre>
+  </section>
+
+  <!-- 2. Feature Extraction Panel -->
+  <section class="card" id="panel-extract">
+    <h2>Feature Extraction</h2>
+    <div class="row">
+      <button id="btn-extract">Extract Features</button>
+    </div>
+    <div id="extract-error" class="error-msg"></div>
+    <pre id="extract-output" class="console"></pre>
+    <h3>Output files</h3>
+    <ul id="extract-files" class="file-list"></ul>
+  </section>
+
+  <!-- 3. Feature Validation Panel -->
+  <section class="card" id="panel-validate">
+    <h2>Feature Validation</h2>
+    <div class="row">
+      <button id="btn-validate">Validate Features</button>
+    </div>
+    <div id="validate-error" class="error-msg"></div>
+    <div id="validate-banner" class="banner"></div>
+    <ul id="validate-checks" class="check-list"></ul>
+  </section>
+
+  <!-- 4. Live Monitoring / Overview Panel -->
+  <section class="card wide" id="panel-overview">
+    <h2>Live Monitoring / Overview</h2>
+    <div class="row stats">
+      <div class="stat"><span id="stat-total-queries">0</span><label>Total queries captured</label></div>
+    </div>
+
+    <h3>Most recent queries (last 15)</h3>
+    <table id="recent-table">
+      <thead>
+        <tr><th>Timestamp</th><th>Source IP</th><th>Query Name</th><th>Type</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <h3>Per-device summary</h3>
+    <table id="device-table">
+      <thead>
+        <tr><th>Device IP</th><th>Query count</th><th>Avg query length</th><th>Avg subdomain entropy</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+</main>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
+HTMLEOF
